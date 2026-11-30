@@ -9,12 +9,15 @@ interface Props {
   description?: string;
   /** Path (relative to the site) of the social share image. */
   ogImage?: string;
+  /** Keep this page out of search results (the 404). */
+  noindex?: boolean;
 }
 
 const {
   title = 'David Goodloe',
   description,
   ogImage = '/og-image.jpg',
+  noindex = false,
 } = Astro.props;
 
 // Site-wide default description (David's own words, carried over from the live site).
@@ -76,6 +79,7 @@ const websiteSchema = {
     />
     <title>{title}</title>
     <meta name="description" content={metaDescription} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonicalURL} />
 
     <meta property="og:type" content="website" />

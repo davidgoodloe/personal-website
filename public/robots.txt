@@ -3,6 +3,8 @@
 
 User-agent: *
 Allow: /
+# The contact form's endpoint only takes form posts; there's nothing there to crawl.
+Disallow: /api/
 
 # Explicitly welcome the major AI / answer-engine crawlers so this site can be
 # read and cited by them (AEO). Listed for clarity; the wildcard above already
