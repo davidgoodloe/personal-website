@@ -51,7 +51,9 @@ const markerAt = (m: Marker, kind: 'mtn' | 'snow', s: number, x: number, y: numb
       ? `<path d="M ${x} ${(y - 6.2 * s).toFixed(1)} L ${(x - 5.4 * s).toFixed(1)} ${(y + 4 * s).toFixed(1)} L ${(x + 5.4 * s).toFixed(1)} ${(y + 4 * s).toFixed(1)} Z"/>`
       : `<circle cx="${x}" cy="${y}" r="${(4.6 * s).toFixed(1)}"/>`;
   const label = `<text class="mk-label" x="${x}" y="${(y - 9 * s).toFixed(1)}">${esc(m.name)}</text>`;
-  return `<g class="mk ${layer} ${color}">${shape}${label}</g>`;
+  // Invisible, larger tap target: the pins themselves are only a few pixels wide on a phone.
+  const hit = `<circle class="mk-hit" cx="${x}" cy="${y}" r="${((kind === 'mtn' ? 18 : 16) * s).toFixed(1)}"/>`;
+  return `<g class="mk ${layer} ${color}" tabindex="0" role="img" aria-label="${esc(m.name)}">${shape}${hit}${label}</g>`;
 };
 
 // Project a layer, then fan out any markers that land within `minDist` of each other
@@ -200,7 +202,18 @@ const hasMtn = mountaineering.length > 0;
           frame.dataset.view = view;
           if (usSvg) usSvg.setAttribute('viewBox', view === 'mountaineering' ? US_WEST : usFull);
           chips.forEach((c) => c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'));
+          frame.querySelector('.mk.is-on')?.classList.remove('is-on');
         });
+      });
+      // Pin names show on hover; on phones and tablets there's no hover, so a tap
+      // shows the name (tap it again, or anywhere else on the map, to hide it).
+      frame.addEventListener('click', (e) => {
+        const mk = (e.target as Element).closest('.mk');
+        const on = frame.querySelector('.mk.is-on');
+        if (on && on !== mk) on.classList.remove('is-on');
+        if (!mk) return;
+        mk.classList.toggle('is-on');
+        mk.parentNode?.appendChild(mk); // draw it on top so neighbors don't cover the name
       });
     });
   };

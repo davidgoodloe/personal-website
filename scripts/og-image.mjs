@@ -4,9 +4,9 @@
 // time - the result is committed as a static file so the deploy build stays
 // simple and font-independent.
 //
-// Source portrait: prefers public/og-source.jpg (David's LinkedIn blazer photo);
-// falls back to public/home-portrait.jpg so there is always a valid card.
-// To swap the photo: drop a portrait at public/og-source.jpg and run `npm run og`.
+// Source portrait: scripts/og-assets/og-source.* (David's LinkedIn blazer photo). It lives
+// outside public/ so the 1 MB original isn't deployed; falls back to public/home-portrait.jpg.
+// To swap the photo: drop a portrait at scripts/og-assets/og-source.jpg and run `npm run og`.
 
 import sharp from 'sharp';
 import { readFileSync, existsSync } from 'node:fs';
@@ -28,13 +28,17 @@ const H = 630;
 const PHOTO_W = 470; // right-hand portrait panel width
 
 // --- Pick the source portrait ---
-const candidates = ['og-source.jpg', 'og-source.png', 'og-source.jpeg', 'home-portrait.jpg'];
-const srcName = candidates.find((f) => existsSync(join(pub, f)));
-if (!srcName) {
-  console.error('No source portrait found in public/ (looked for og-source.* or home-portrait.jpg).');
+const assets = join(__dirname, 'og-assets');
+const candidates = [
+  join(assets, 'og-source.jpg'), join(assets, 'og-source.png'), join(assets, 'og-source.jpeg'),
+  join(pub, 'home-portrait.jpg'),
+];
+const srcPath = candidates.find((f) => existsSync(f));
+if (!srcPath) {
+  console.error('No source portrait found (looked for scripts/og-assets/og-source.* or public/home-portrait.jpg).');
   process.exit(1);
 }
-const srcPath = join(pub, srcName);
+const srcName = srcPath.slice(root.length + 1);
 console.log(`OG card: using portrait ${srcName}`);
 
 // --- Embed Figtree so text matches the site regardless of system fonts ---

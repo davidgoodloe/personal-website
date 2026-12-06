@@ -95,7 +95,7 @@ function htmlResult(status, ok, error) {
 <body>
   <h1>${heading}</h1>
   <p>${body}</p>
-  <p><a href="/about">Back to the site</a></p>
+  <p><a href="/#camp-5">Back to the site</a></p>
 </body></html>`;
   return new Response(html, {
     status,

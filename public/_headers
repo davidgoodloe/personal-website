@@ -11,12 +11,16 @@
   Strict-Transport-Security: max-age=31536000
   Cross-Origin-Opener-Policy: same-origin
 
-# Keep PERSONAL photos out of Google Images (pages stay indexed; only their
-# images are excluded). Blocked = Home (David + Lauren) and Adventure (travel/
-# activity photos). NOT blocked: About (solo portraits of David - fine to surface),
-# Work + Learning (professional project images, certs). noimageindex applies to
-# the images embedded on each page below.
-/
-  X-Robots-Tag: noimageindex
+# Keep PERSONAL photos out of Google Images, but let the work images (NASA,
+# BranchRegenerate, CragPrints, etc.) show up there. Everything is on one page now,
+# so this is set on the personal image files themselves (noindex on an image file
+# keeps just that image out of image search), not on the page.
+# Personal = the three Hello photos of David + Lauren, and the Adventure reels.
+/home-portrait.jpg
+  X-Robots-Tag: noindex
+/home-portrait-2.jpg
+  X-Robots-Tag: noindex
+/home-portrait-3.jpg
+  X-Robots-Tag: noindex
 /adventure/*
-  X-Robots-Tag: noimageindex
+  X-Robots-Tag: noindex

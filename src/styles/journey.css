@@ -273,7 +273,8 @@ footer a { color: var(--muted); }
   .world-map .mk-label { font-size: 11px; stroke-width: 2.5px; }
   .us-map .mk-snow .mk-label { font-size: 27px; stroke-width: 6px; }
   .us-map .mk-mtn .mk-label { font-size: 13px; stroke-width: 3px; }
-  .map-frame .mk:hover .mk-label { opacity: 1; }
+  .map-frame .mk:hover .mk-label, .map-frame .mk:focus-visible .mk-label, .map-frame .mk.is-on .mk-label { opacity: 1; }
+  .map-frame .mk { cursor: pointer; outline: none; } .map-frame .mk-hit { fill: transparent; stroke: none; } .map-frame .mk:focus-visible > :first-child { stroke: var(--accent); }
   .status-key { display: none; gap: 18px; margin: 10px 0 0; font-size: .85rem; color: var(--muted); }
   .map-frame[data-view='mountaineering'] ~ .status-key { display: flex; }
   .skey { display: inline-flex; align-items: center; gap: 6px; }
