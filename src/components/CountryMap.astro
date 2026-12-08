@@ -110,7 +110,12 @@ const buildLayer = (
 // full-US frame, so those layers get different marker sizes / declustering per map.
 
 // world map: tag shaded countries + append small dots (shown only in All view)
-let world = worldRaw;
+// The simplified world map leaves out some small islands. Add them as small round
+// shapes (placed by hand from neighboring countries) so they can be shaded too.
+const EXTRA_ISLANDS = [
+  '<circle id="ky" cx="213.8" cy="480.5" r="2"><title>Cayman Islands</title></circle>',
+];
+let world = worldRaw.replace(/<\/svg>\s*$/, `${EXTRA_ISLANDS.join('')}</svg>`);
 const unmatched: string[] = [];
 const tag = (set: Set<string>, attr: string) => {
   for (const c of set) {
